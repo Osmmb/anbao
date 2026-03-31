@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block page_title %}报警测试概况{% endblock %}
+
+{% block top_actions %}
+  <form method="get" style="display:flex; gap: 8px; align-items:center;">
+    <span class="muted">月份</span>
+    <input style="width: 90px;" name="year" value="{{ year }}" />
+    <input style="width: 70px;" name="month" value="{{ month }}" />
+    <button class="btn secondary" type="submit">查询</button>
+  </form>
+{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <div class="muted" style="margin-bottom:10px;">
+      当月：{{ month_start|date:"Y/m/d" }} - {{ month_end|date:"Y/m/d" }}；
+      当季(Q{{ quarter }}): {{ quarter_start|date:"Y/m/d" }} - {{ quarter_end|date:"Y/m/d" }}
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:70px">序号</th>
+          <th>分支行</th>
+          <th>当月报警测试覆盖数</th>
+          <th>当月报警测试覆盖率</th>
+          <th>当季报警测试覆盖数</th>
+          <th>当季报警测试覆盖率</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ r.branch.name }}</td>
+            <td>{{ r.month_ok }}/{{ r.month_total }}</td>
+            <td>
+              {% if r.month_rate is None %}-{% else %}{{ r.month_rate|floatformat:2 }}{% endif %}
+            </td>
+            <td>{{ r.quarter_ok }}/{{ r.quarter_total }}</td>
+            <td>
+              {% if r.quarter_rate is None %}-{% else %}{{ r.quarter_rate|floatformat:2 }}{% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6" class="muted">暂无数据</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="muted" style="margin-top:10px;">
+      口径：总点位数=报警终端数量；覆盖数=成功测试点位（按终端去重）；覆盖率=成功点位/总点位数。
+    </div>
+  </div>
+{% endblock %}
+

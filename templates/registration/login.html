@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block page_title %}登录{% endblock %}
+
+{% block content %}
+  <div class="card" style="max-width:520px; margin:0 auto;">
+    <h3 style="margin:0 0 10px 0;">用户登录</h3>
+    {% if form.errors %}
+      <div class="error">账号或密码错误</div>
+    {% endif %}
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-row">
+        <label>用户名</label>
+        <input name="username" autofocus />
+      </div>
+      <div class="form-row">
+        <label>密码</label>
+        <input type="password" name="password" />
+      </div>
+      <div class="actions">
+        <button class="btn" type="submit">登录</button>
+        <a class="btn secondary" href="/admin/">使用后台登录</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}
+

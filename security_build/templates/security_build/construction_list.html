@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block page_title %}在建工程{% endblock %}
+
+{% block top_actions %}
+  <a class="btn" href="{% url 'security_build:construction_create' %}">新增</a>
+{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:70px">序号</th>
+          <th>名称</th>
+          <th>开始时间</th>
+          <th>预计结束时间</th>
+          <th>施工地点</th>
+          <th>归属</th>
+          <th style="width:120px">审批状态</th>
+          <th style="width:110px">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for x in items %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ x.name }}</td>
+            <td>{{ x.start_date|date:"Y/m/d" }}</td>
+            <td>{{ x.expected_end_date|date:"Y/m/d" }}</td>
+            <td>{{ x.location }}</td>
+            <td>{{ x.branch.name }}</td>
+            <td>{{ x.get_approval_status_display }}</td>
+            <td>
+              <a href="{% url 'security_build:construction_detail' pk=x.id %}">查看</a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="8" class="muted">暂无数据</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
+

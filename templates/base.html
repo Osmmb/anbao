@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}安全保卫智慧管理平台{% endblock %}</title>
+    <style>
+      :root {
+        --bg: #f6f7f9;
+        --panel: #ffffff;
+        --text: #1f2328;
+        --muted: #6b7280;
+        --border: #e5e7eb;
+        /* ICBC-inspired (red + neutral) */
+        --brand: #c7000a;
+        --brand-2: #a10008;
+        --brand-weak: rgba(199, 0, 10, 0.10);
+        --link: #c7000a;
+        --sidebar: #1f2328;
+        --sidebar-hover: rgba(255, 255, 255, 0.08);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+          Arial, "Noto Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        color: var(--text);
+        background: var(--bg);
+      }
+      a { color: var(--link); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .layout { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+      .sidebar {
+        background: var(--sidebar);
+        color: #f3f4f6;
+        padding: 18px 14px;
+        border-right: 1px solid rgba(255,255,255,0.08);
+      }
+      .brand {
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        margin: 2px 8px 14px;
+      }
+      .nav-section { margin: 10px 6px; }
+      .nav-title {
+        font-size: 13px;
+        font-weight: 600;
+        opacity: .95;
+        margin: 10px 6px 6px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+        user-select: none;
+        padding: 8px 10px;
+        border-radius: 10px;
+      }
+      .nav-title:hover { background: var(--sidebar-hover); }
+      .nav-title .chev { opacity: .7; font-size: 12px; }
+      .nav {
+        margin: 2px 2px 8px;
+        padding-left: 6px;
+      }
+      .nav a {
+        display: block;
+        padding: 8px 10px;
+        margin: 4px 2px;
+        border-radius: 8px;
+        color: #f3f4f6;
+        font-size: 12px; /* 二级菜单字体更小 */
+      }
+      .nav a:hover { background: var(--sidebar-hover); text-decoration: none; }
+      .nav a.active { background: rgba(199, 0, 10, 0.25); }
+      .nav.collapsed { display: none; }
+      .content { padding: 18px 22px; }
+      .topbar {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px 16px;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .topbar h1 { font-size: 16px; margin: 0; }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px 16px;
+      }
+      .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+      .btn {
+        display: inline-block;
+        background: var(--brand);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 9px 12px;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      .btn:hover { background: var(--brand-2); text-decoration: none; }
+      .btn.secondary {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--text);
+      }
+      .btn.secondary:hover { background: #f3f4f6; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: left; }
+      th { font-size: 12px; color: var(--muted); font-weight: 600; background: #fafafa; }
+      .muted { color: var(--muted); }
+      .error {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #991b1b;
+        padding: 10px 12px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+      }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 6px; }
+      input, select, textarea {
+        width: 100%;
+        padding: 10px 10px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: white;
+        font-size: 14px;
+      }
+      textarea { min-height: 120px; }
+      .form-row { margin-bottom: 12px; }
+      .right { text-align: right; }
+      .pill {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 12px;
+        border: 1px solid var(--border);
+        background: #fff;
+      }
+    </style>
+    {% block head %}{% endblock %}
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand">安全保卫智慧管理平台</div>
+
+        <div class="nav-section" data-section="security">
+          <div class="nav-title" data-toggle="security">安防建设 <span class="chev">▾</span></div>
+          <nav class="nav" id="nav-security">
+            <a href="{% url 'security_build:construction_list' %}">在建工程管理</a>
+            <a href="{% url 'core:placeholder' title='监控轮询检查' %}">监控轮询检查</a>
+            <a href="{% url 'core:placeholder' title='安防设备报表' %}">安防设备报表</a>
+            <a href="{% url 'core:placeholder' title='物技防登记' %}">物技防登记</a>
+            <a href="{% url 'security_build:camera_list' %}">监控探头明细</a>
+            <a href="{% url 'core:placeholder' title='安全舱控制' %}">安全舱控制</a>
+          </nav>
+        </div>
+
+        <div class="nav-section" data-section="fire">
+          <div class="nav-title" data-toggle="fire">消防建设 <span class="chev">▾</span></div>
+          <nav class="nav" id="nav-fire">
+            <a href="{% url 'fire_build:placeholder' title='消防设备台账' %}">消防设备台账</a>
+            <a href="{% url 'fire_build:placeholder' title='消防点检记录' %}">消防点检记录</a>
+            <a href="{% url 'fire_build:placeholder' title='消防设施维保记录' %}">消防设施维保记录</a>
+            <a href="{% url 'fire_build:placeholder' title='消控室人员明细' %}">消控室人员明细</a>
+            <a href="{% url 'fire_build:placeholder' title='消控室出入记录' %}">消控室出入记录</a>
+          </nav>
+        </div>
+
+        <div class="nav-section" data-section="fraud">
+          <div class="nav-title" data-toggle="fraud">外欺建设 <span class="chev">▾</span></div>
+          <nav class="nav" id="nav-fraud">
+            <a href="{% url 'core:placeholder' title='人行涉诈账户查询' %}">人行涉诈账户查询</a>
+          </nav>
+        </div>
+
+        <div class="nav-section" data-section="review">
+          <div class="nav-title" data-toggle="review">上报材料审核 <span class="chev">▾</span></div>
+          <nav class="nav" id="nav-review">
+            <a href="{% url 'core:approval_queue' %}">审批队列</a>
+            <a href="{% url 'core:placeholder' title='重点工作审核' %}">重点工作审核</a>
+            <a href="{% url 'core:placeholder' title='常规汇报材料审核' %}">常规汇报材料审核</a>
+          </nav>
+        </div>
+
+        <div class="nav-section" data-section="inspection">
+          <div class="nav-title" data-toggle="inspection">专项检查模块 <span class="chev">▾</span></div>
+          <nav class="nav" id="nav-inspection">
+            <a href="{% url 'inspection:placeholder' title='专项检查' %}">专项检查</a>
+            <a href="{% url 'inspection:placeholder' title='日常检查' %}">日常检查</a>
+            <a href="{% url 'inspection:placeholder' title='非现场检查' %}">非现场检查</a>
+          </nav>
+        </div>
+
+        <div class="nav-section" data-section="issues">
+          <div class="nav-title" data-toggle="issues">问题清单模块 <span class="chev">▾</span></div>
+          <nav class="nav" id="nav-issues">
+            <a href="{% url 'inspection:issue_detail_list' %}">问题清单明细</a>
+          </nav>
+        </div>
+
+        <div class="nav-section" data-section="base">
+          <div class="nav-title" data-toggle="base">基础信息台账模块 <span class="chev">▾</span></div>
+          <nav class="nav" id="nav-base">
+            <a href="{% url 'core:branch_list' %}">分支行</a>
+            <a href="{% url 'core:outlet_list' %}">网点明细</a>
+            <a href="{% url 'core:staff_contact_list' %}">人员通信</a>
+            <a href="{% url 'core:placeholder' title='应急预案' %}">应急预案</a>
+          </nav>
+        </div>
+      </aside>
+
+      <main class="content">
+        <div class="topbar">
+          <h1>{% block page_title %}{% endblock %}</h1>
+          <div class="actions">
+            {% block top_actions %}{% endblock %}
+          </div>
+        </div>
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+
+    <script>
+      (function () {
+        const STORAGE_KEY = "ledger_sidebar_collapsed_v1";
+        const collapsed = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+
+        function apply(section, isCollapsed) {
+          const nav = document.getElementById("nav-" + section);
+          const title = document.querySelector('[data-toggle="' + section + '"] .chev');
+          if (!nav) return;
+          nav.classList.toggle("collapsed", isCollapsed);
+          if (title) title.textContent = isCollapsed ? "▸" : "▾";
+        }
+
+        document.querySelectorAll("[data-toggle]").forEach((el) => {
+          const section = el.getAttribute("data-toggle");
+          apply(section, collapsed.has(section));
+          el.addEventListener("click", () => {
+            if (collapsed.has(section)) collapsed.delete(section);
+            else collapsed.add(section);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(collapsed)));
+            apply(section, collapsed.has(section));
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
+

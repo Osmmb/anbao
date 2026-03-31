@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block page_title %}新增问题清单明细{% endblock %}
+
+{% block content %}
+  <div class="card">
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+    <form method="post">
+      {% csrf_token %}
+
+      <div class="grid">
+        <div class="form-row">
+          <label>场所 *</label>
+          <input name="place" value="{{ data.place|default:'' }}" placeholder="例如：办公楼" />
+        </div>
+        <div class="form-row">
+          <label>检查项目 *</label>
+          <input name="inspection_project" value="{{ data.inspection_project|default:'' }}" placeholder="例如：进出管理" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label>检查要点 *</label>
+        <textarea name="key_point" placeholder="请输入检查要点">{{ data.key_point|default:'' }}</textarea>
+      </div>
+
+      <div class="grid">
+        <div class="form-row">
+          <label>检查方式 *</label>
+          <select name="method">
+            <option value="">请选择</option>
+            <option value="现场" {% if data.method == "现场" %}selected{% endif %}>现场</option>
+            <option value="非现场" {% if data.method == "非现场" %}selected{% endif %}>非现场</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>检查结果（是/否）</label>
+          <select name="result_ok">
+            <option value="true" {% if data.result_ok|default:"true" == "true" %}selected{% endif %}>是</option>
+            <option value="false" {% if data.result_ok == "false" %}selected{% endif %}>否</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>分值 *</label>
+          <input name="score" value="{{ data.score|default:'0' }}" />
+        </div>
+        <div class="form-row">
+          <label>归属网点 *</label>
+          <select name="outlet_id">
+            <option value="">请选择</option>
+            {% for o in outlets %}
+              <option value="{{ o.id }}" {% if data.outlet_id == o.id|stringformat:"s" %}selected{% endif %}>{{ o.branch.name }} - {{ o.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="form-row">
+          <label>检查人</label>
+          <input name="inspector" value="{{ data.inspector|default:'' }}" />
+        </div>
+        <div class="form-row">
+          <label>审核人</label>
+          <input name="reviewer" value="{{ data.reviewer|default:'' }}" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" type="submit">提交审核</button>
+        <a class="btn secondary" href="{% url 'inspection:issue_detail_list' %}">返回</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}
+

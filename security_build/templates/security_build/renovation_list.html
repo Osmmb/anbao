@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block page_title %}改造计划明细{% endblock %}
+
+{% block top_actions %}
+  <a class="btn" href="{% url 'security_build:renovation_create' %}">新增</a>
+{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:70px">序号</th>
+          <th>名称</th>
+          <th>归属</th>
+          <th>预计开始时间</th>
+          <th style="width:120px">审批状态</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for x in items %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ x.name }}</td>
+            <td>{{ x.branch.name }}</td>
+            <td>{{ x.expected_start_date|date:"Y/m/d" }}</td>
+            <td>{{ x.get_approval_status_display }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5" class="muted">暂无数据</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
+

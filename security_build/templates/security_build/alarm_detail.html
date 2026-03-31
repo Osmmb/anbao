@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block page_title %}报警测试明细{% endblock %}
+
+{% block top_actions %}
+  <form method="get" style="display:flex; gap: 8px; align-items:center;">
+    <input style="width: 260px;" name="q" value="{{ q }}" placeholder="搜索：终端编号/分支行/网点/类型/内容" />
+    <button class="btn secondary" type="submit">查询</button>
+  </form>
+{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:70px">序号</th>
+          <th>测试日期</th>
+          <th>分支行</th>
+          <th>网点</th>
+          <th>终端</th>
+          <th>测试类型</th>
+          <th>测试内容</th>
+          <th>测试结果</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for x in items %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ x.test_date|date:"Y/m/d" }}</td>
+            <td>{{ x.terminal.branch.name }}</td>
+            <td>{{ x.terminal.outlet.name|default:"-" }}</td>
+            <td>{{ x.terminal.code }}</td>
+            <td>{{ x.test_type }}</td>
+            <td>{{ x.content }}</td>
+            <td>
+              {% if x.result == 'success' %}
+                <span class="pill" style="border-color:#86efac;background:#ecfdf5;">成功</span>
+              {% else %}
+                <span class="pill" style="border-color:#fecaca;background:#fef2f2;">失败</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="8" class="muted">暂无数据</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
+

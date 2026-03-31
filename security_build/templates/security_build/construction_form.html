@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block page_title %}新增在建工程{% endblock %}
+
+{% block content %}
+  <div class="card">
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+    <form method="post">
+      {% csrf_token %}
+
+      <div class="grid">
+        <div class="form-row">
+          <label>名称 *</label>
+          <input name="name" value="{{ data.name|default:'' }}" placeholder="例如：同津路消防改造" />
+        </div>
+
+        <div class="form-row">
+          <label>归属分支行 *</label>
+          <select name="branch_id">
+            <option value="">请选择</option>
+            {% for b in branches %}
+              <option value="{{ b.id }}" {% if data.branch_id == b.id|stringformat:"s" %}selected{% endif %}>{{ b.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label>开始时间 *</label>
+          <input type="date" name="start_date" value="{{ data.start_date|default:'' }}" />
+        </div>
+
+        <div class="form-row">
+          <label>预计结束时间 *</label>
+          <input type="date" name="expected_end_date" value="{{ data.expected_end_date|default:'' }}" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label>施工地点 *</label>
+        <input name="location" value="{{ data.location|default:'' }}" placeholder="例如：姑苏区留园路338号" />
+      </div>
+
+      <div class="actions">
+        <button class="btn" type="submit">提交审核</button>
+        <a class="btn secondary" href="{% url 'security_build:construction_list' %}">返回</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}
+

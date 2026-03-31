@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block page_title %}在建工程详情{% endblock %}
+
+{% block top_actions %}
+  <a class="btn secondary" href="{% url 'security_build:construction_list' %}">返回列表</a>
+{% endblock %}
+
+{% block content %}
+  <div class="card" style="margin-bottom: 14px;">
+    <div class="grid">
+      <div>
+        <div class="muted">名称</div>
+        <div style="font-weight:600; margin-top: 4px;">{{ obj.name }}</div>
+      </div>
+      <div>
+        <div class="muted">归属</div>
+        <div style="font-weight:600; margin-top: 4px;">{{ obj.branch.name }}</div>
+      </div>
+      <div>
+        <div class="muted">开始时间</div>
+        <div style="margin-top: 4px;">{{ obj.start_date|date:"Y/m/d" }}</div>
+      </div>
+      <div>
+        <div class="muted">预计结束时间</div>
+        <div style="margin-top: 4px;">{{ obj.expected_end_date|date:"Y/m/d" }}</div>
+      </div>
+    </div>
+    <div style="margin-top: 12px;">
+      <div class="muted">施工地点</div>
+      <div style="margin-top: 4px;">{{ obj.location }}</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap: 12px; margin-bottom: 10px;">
+      <div style="font-weight:600;">相关附件（动火证、施工许可证等）</div>
+      <div class="muted">支持 6 类附件分项上传（图片可预览）</div>
+    </div>
+
+    <table style="margin-bottom:12px;">
+      <thead>
+        <tr>
+          <th style="width:160px">附件类型</th>
+          <th>上传</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="font-weight:600;">动火证</td>
+          <td>
+            <form method="post" enctype="multipart/form-data" action="{% url 'security_build:attachment_upload' model='construction' object_id=obj.id %}">
+              {% csrf_token %}
+              <input type="hidden" name="category" value="动火证" />
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <input name="title" placeholder="备注（可选）" style="width: 220px;" />
+                <input type="file" name="file" />
+                <button class="btn" type="submit">上传</button>
+              </div>
+            </form>
+          </td>
+        </tr>
+        <tr>
+          <td style="font-weight:600;">施工许可证</td>
+          <td>
+            <form method="post" enctype="multipart/form-data" action="{% url 'security_build:attachment_upload' model='construction' object_id=obj.id %}">
+              {% csrf_token %}
+              <input type="hidden" name="category" value="施工许可证" />
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <input name="title" placeholder="备注（可选）" style="width: 220px;" />
+                <input type="file" name="file" />
+                <button class="btn" type="submit">上传</button>
+              </div>
+            </form>
+          </td>
+        </tr>
+        <tr>
+          <td style="font-weight:600;">施工方案</td>
+          <td>
+            <form method="post" enctype="multipart/form-data" action="{% url 'security_build:attachment_upload' model='construction' object_id=obj.id %}">
+              {% csrf_token %}
+              <input type="hidden" name="category" value="施工方案" />
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <input name="title" placeholder="备注（可选）" style="width: 220px;" />
+                <input type="file" name="file" />
+                <button class="btn" type="submit">上传</button>
+              </div>
+            </form>
+          </td>
+        </tr>
+        <tr>
+          <td style="font-weight:600;">施工单位资质</td>
+          <td>
+            <form method="post" enctype="multipart/form-data" action="{% url 'security_build:attachment_upload' model='construction' object_id=obj.id %}">
+              {% csrf_token %}
+              <input type="hidden" name="category" value="施工单位资质" />
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <input name="title" placeholder="备注（可选）" style="width: 220px;" />
+                <input type="file" name="file" />
+                <button class="btn" type="submit">上传</button>
+              </div>
+            </form>
+          </td>
+        </tr>
+        <tr>
+          <td style="font-weight:600;">风险告知书</td>
+          <td>
+            <form method="post" enctype="multipart/form-data" action="{% url 'security_build:attachment_upload' model='construction' object_id=obj.id %}">
+              {% csrf_token %}
+              <input type="hidden" name="category" value="风险告知书" />
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <input name="title" placeholder="备注（可选）" style="width: 220px;" />
+                <input type="file" name="file" />
+                <button class="btn" type="submit">上传</button>
+              </div>
+            </form>
+          </td>
+        </tr>
+        <tr>
+          <td style="font-weight:600;">其他</td>
+          <td>
+            <form method="post" enctype="multipart/form-data" action="{% url 'security_build:attachment_upload' model='construction' object_id=obj.id %}">
+              {% csrf_token %}
+              <input type="hidden" name="category" value="其他" />
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <input name="title" placeholder="备注（可选）" style="width: 220px;" />
+                <input type="file" name="file" />
+                <button class="btn" type="submit">上传</button>
+              </div>
+            </form>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="font-weight:600; margin: 10px 0;">已上传附件</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:70px">序号</th>
+          <th style="width:140px">类型</th>
+          <th>名称/备注</th>
+          <th style="width:160px">预览</th>
+          <th style="width:160px">上传时间</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in attachments %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ a.category|default:"-" }}</td>
+            <td>{{ a.title|default:"-" }}</td>
+            <td>
+              {% with fn=a.file.name|lower %}
+                {% if fn|slice:"-4:" == ".png" or fn|slice:"-4:" == ".jpg" or fn|slice:"-5:" == ".jpeg" or fn|slice:"-5:" == ".webp" or fn|slice:"-4:" == ".gif" %}
+                  <a href="{{ a.file.url }}" target="_blank" rel="noopener">查看图片</a>
+                {% else %}
+                  <a href="{{ a.file.url }}" target="_blank" rel="noopener">下载</a>
+                {% endif %}
+              {% endwith %}
+            </td>
+            <td>{{ a.created_at|date:"Y-m-d H:i" }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5" class="muted">暂无附件</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
+

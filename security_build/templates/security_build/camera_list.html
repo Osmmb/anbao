@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block page_title %}摄像头明细{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:70px">序号</th>
+          <th>归属网点</th>
+          <th>归属分支行</th>
+          <th>IP地址</th>
+          <th>投产时间</th>
+          <th>最近保养时间</th>
+          <th style="width:110px">查看详情</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for x in items %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ x.outlet.name }}</td>
+            <td>{{ x.outlet.branch.name }}</td>
+            <td>{{ x.ip_address }}</td>
+            <td>{{ x.commissioning_date|date:"Y/m/d"|default:"-" }}</td>
+            <td>{{ x.last_maintenance_date|date:"Y/m/d"|default:"-" }}</td>
+            <td>
+              {% if x.stream_url %}
+                <a href="{{ x.stream_url }}" target="_blank" rel="noopener">探头查看</a>
+              {% else %}
+                <span class="muted">待接入</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="7" class="muted">暂无数据</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
+
